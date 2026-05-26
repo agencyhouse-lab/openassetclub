@@ -1,13 +1,5 @@
 from fastapi import FastAPI
-from fastapi.cors import CORSMiddleware
 from datetime import datetime
-import logging
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="OpenAssetClub API",
@@ -15,20 +7,12 @@ app = FastAPI(
     docs_url="/docs"
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 @app.get("/")
 async def root():
     return {"message": "Welcome to OpenAssetClub", "status": "online"}
 
 @app.get("/health")
-async def health_check():
+async def health():
     return {
         "status": "healthy",
         "timestamp": datetime.utcnow().isoformat(),
@@ -41,11 +25,11 @@ async def list_bots():
     return {
         "status": "success",
         "bots": [
-            {"id": 1, "name": "RSI Bot", "type": "RSI", "status": "ACTIVE", "profit": 250},
-            {"id": 2, "name": "MACD Bot", "type": "MACD", "status": "ACTIVE", "profit": 150},
-            {"id": 3, "name": "Grid Bot", "type": "GRID", "status": "ACTIVE", "profit": 300},
-            {"id": 4, "name": "EMA Bot", "type": "EMA", "status": "INACTIVE", "profit": 50},
-            {"id": 5, "name": "Momentum Bot", "type": "MOMENTUM", "status": "ACTIVE", "profit": 500},
+            {"id": 1, "name": "RSI Bot", "type": "RSI", "status": "ACTIVE"},
+            {"id": 2, "name": "MACD Bot", "type": "MACD", "status": "ACTIVE"},
+            {"id": 3, "name": "Grid Bot", "type": "GRID", "status": "ACTIVE"},
+            {"id": 4, "name": "EMA Bot", "type": "EMA", "status": "INACTIVE"},
+            {"id": 5, "name": "Momentum Bot", "type": "MOMENTUM", "status": "ACTIVE"}
         ]
     }
 
@@ -68,20 +52,17 @@ async def get_trades():
         "status": "success",
         "trades": [
             {"id": 1, "entry": 45000, "exit": 45500, "profit": 500},
-            {"id": 2, "entry": 45500, "exit": 46000, "profit": 500},
-            {"id": 3, "entry": 46000, "exit": 45900, "profit": -100},
+            {"id": 2, "entry": 45500, "exit": 46000, "profit": 500}
         ]
     }
 
 @app.get("/api/markets/{symbol}")
 async def get_market_data(symbol: str):
-    import random
     return {
         "status": "success",
         "symbol": symbol,
-        "price": 45000 + random.uniform(-500, 500),
-        "change_24h": random.uniform(-5, 5),
-        "volume_24h": random.uniform(1000000, 5000000)
+        "price": 45000,
+        "change_24h": 2.5
     }
 
 if __name__ == "__main__":
