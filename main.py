@@ -25,7 +25,7 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to OpenAssetClub API", "status": "online"}
+    return {"message": "Welcome to OpenAssetClub", "status": "online"}
 
 @app.get("/health")
 async def health_check():
@@ -58,8 +58,7 @@ async def get_dashboard():
             "total_profit": 1250.50,
             "active_bots": 3,
             "total_trades": 45,
-            "win_rate": 62.2,
-            "monthly_return": 12.5
+            "win_rate": 62.2
         }
     }
 
@@ -68,9 +67,9 @@ async def get_trades():
     return {
         "status": "success",
         "trades": [
-            {"id": 1, "entry": 45000, "exit": 45500, "quantity": 0.1, "profit": 50},
-            {"id": 2, "entry": 45500, "exit": 46000, "quantity": 0.1, "profit": 50},
-            {"id": 3, "entry": 46000, "exit": 45900, "quantity": 0.1, "profit": -10},
+            {"id": 1, "entry": 45000, "exit": 45500, "profit": 500},
+            {"id": 2, "entry": 45500, "exit": 46000, "profit": 500},
+            {"id": 3, "entry": 46000, "exit": 45900, "profit": -100},
         ]
     }
 
