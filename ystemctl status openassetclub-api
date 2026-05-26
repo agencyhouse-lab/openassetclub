@@ -1,0 +1,9 @@
+● openassetclub-api.service - OpenAssetClub Trading Bot API
+     Loaded: loaded (/etc/systemd/system/openassetclub-api.service; enabled; vendor preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Tue 2026-05-26 05:44:44 UTC; 7s ago
+    Process: 81850 ExecStart=/root/openassetclub/venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000 [0;1;31m(code=exited, status=1/FAILURE)[0m
+   Main PID: 81850 (code=exited, status=1/FAILURE)
+        CPU: 13ms
+
+May 26 05:44:44 sunny.maxhive.cloud systemd[1]: [0;1;39m[0;1;31m[0;1;39mopenassetclub-api.service: Main process exited, code=exited, status=1/FAILURE[0m
+May 26 05:44:44 sunny.maxhive.cloud systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mopenassetclub-api.service: Failed with result 'exit-code'.[0m
